@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ana sayfa | Renkli Çiçekler</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+  :root { --zemin:#eef1fb; --murekkep:#2d1b45; --gul:#b82e63; --polen:#f2b21b; --yaprak:#2f6b4f; }
+ body { background:var(--zemin); color:var(--murekkep); font-family:'Nunito Sans',sans-serif; }
+ h1, h2, h3, .navbar-brand { font-family:'Gloock',serif; }
+ h1 { font-size:clamp(2.2rem,6vw,4rem); }
+ .navbar { border-bottom:3px solid var(--yaprak); }
+ .navbar-brand { font-size:1.6rem; color:var(--yaprak); }
+ .nav-link.active { text-decoration:underline; text-decoration-color:var(--polen); text-decoration-thickness:4px; }
+ .btn-ana { background:var(--gul); color:#fff; border-radius:30px; padding:.6rem 1.4rem; }
+ .btn-ana:hover { background:var(--murekkep); color:#fff; }
+ .btn-filtre { border:2px solid var(--yaprak); border-radius:30px; margin:0 .3rem .5rem 0; }
+ .btn-filtre.active, .btn-filtre:hover { background:var(--yaprak); color:#fff; }
+ #bahce svg { width:min(100%,340px); }
+ .kart { background:#fff; height:100%; padding:1.5rem; text-align:center; border-radius:120px 120px 12px 12px; }
+ .kart svg { width:130px; }
+ footer { border-top:1px solid #c9cde3; }
+ html { scroll-behavior:smooth; }
+ .navbar { background:var(--zemin); }
+ .sayfa { scroll-margin-top:110px; border-bottom:1px solid #c9cde3; }
+</style>
+
+
+</head>
+<body>
+  <nav class="navbar navbar-expand sticky-top">
+    <div class="container flex-wrap">
+      <a class="navbar-brand" href="#index">Renkli Çiçekler</a>
+      <div class="navbar-nav"><a class="nav-link" href="#index">Ana sayfa</a><a class="nav-link" href="#cicekler">Çiçekler</a><a class="nav-link" href="#bakim">Bakım</a></div>
+    </div>
+  </nav>
+  <main class="container py-4"><section class="sayfa py-5" id="index">
+    <div class="row align-items-center g-5">
+      <div class="col-md-6">
+        <h1>Her çiçeğin bir huyu var.</h1>
+        <p class="lead">Kimi güneşe bayılır, kimi gölge ister. Bu defterde çiçekleri tanı, sonra onlara nasıl bakacağını öğren.</p>
+        <a class="btn btn-ana" href="#cicekler">Çiçekleri incele</a>
+      </div>
+      <div class="col-md-6 text-center">
+        <div id="bahce" aria-label="Çizdiğin çiçek"></div>
+        <label for="yaprak" class="form-label">Taç yaprağı sayısı</label>
+        <input type="range" class="form-range" id="yaprak" min="4" max="20" value="10">
+        <label for="renk" class="form-label">Rengi</label>
+        <input type="color" class="form-control form-control-color mx-auto" id="renk" value="#d6457a">
+      </div>
+    </div>
+  </section><section class="sayfa py-5" id="cicekler">
+    <h1>Çiçekler</h1>
+    <p>Işık isteğine göre süz ya da adıyla ara.</p>
+    <input type="search" id="ara" class="form-control mb-3" placeholder="Çiçek adı yaz" aria-label="Çiçek ara">
+    <div class="mb-4">
+      <button class="btn btn-filtre active" data-f="hepsi">Hepsi</button>
+      <button class="btn btn-filtre" data-f="gunes">Güneş sever</button>
+      <button class="btn btn-filtre" data-f="golge">Dolaylı ışık sever</button>
+    </div>
+    <div class="row g-4" id="liste"></div>
+    <p id="bos" class="d-none">Bu adda bir çiçek yok. Başka bir ad dene.</p>
+  </section><section class="sayfa py-5" id="bakim">
+    <h1>Bakım</h1>
+    <div class="row g-5">
+      <section class="col-md-6">
+        <h2>Ne zaman sulamalıyım?</h2>
+        <label for="secim" class="form-label">Çiçeğin</label>
+        <select id="secim" class="form-select mb-3"></select>
+        <label for="tarih" class="form-label">Son suladığın gün</label>
+        <input type="date" id="tarih" class="form-control mb-3">
+        <button id="hesapla" class="btn btn-ana">Günü hesapla</button>
+        <p id="sonuc" class="mt-3 fw-bold" aria-live="polite"></p>
+        <p>Süreler yaklaşıktır. Sulamadan önce toprağı parmağınla kontrol et.</p>
+      </section>
+      <section class="col-md-6">
+        <h2>Bize soru sor</h2>
+        <form id="form" novalidate>
+          <label for="ad" class="form-label">Adın</label>
+          <input id="ad" class="form-control" required>
+          <div class="invalid-feedback">Adını yaz.</div>
+          <label for="eposta" class="form-label mt-3">E-posta</label>
+          <input type="email" id="eposta" class="form-control" required>
+          <div class="invalid-feedback">Geçerli bir e-posta yaz.</div>
+          <label for="soru" class="form-label mt-3">Sorun</label>
+          <textarea id="soru" class="form-control" rows="3" required></textarea>
+          <div class="invalid-feedback">Sorunu yaz.</div>
+          <button class="btn btn-ana mt-3">Soruyu gönder</button>
+          <p id="tesekkur" class="mt-3" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </section></main>
+  <footer class="container py-4">Renkli Çiçekler</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+const cicekler = [
+  { ad:"Papatya", renk:"#ffffff", yaprak:16, isik:"gunes", gun:3, bilgi:"Sade ve dayanıklıdır. Bol güneş alan yerde uzun süre çiçek açar." },
+  { ad:"Gül", renk:"#c9184a", yaprak:8, isik:"gunes", gun:3, bilgi:"Günde yaklaşık 6 saat güneş ister. Solan çiçekleri kesmek yenilerini teşvik eder." },
+  { ad:"Gerbera", renk:"#ff7a1a", yaprak:18, isik:"gunes", gun:4, bilgi:"Canlı renkli, iri çiçekleri vardır. Bol ışık ister; suyu göbeğine değil toprağına ver." },
+  { ad:"Şakayık", renk:"#f48fb1", yaprak:20, isik:"gunes", gun:7, bilgi:"Kat kat, gösterişli çiçekler açar. Güneşli yeri ve süzek toprağı sever." },
+  { ad:"Lavanta", renk:"#8b6fd0", yaprak:12, isik:"gunes", gun:10, bilgi:"Az su ve süzek toprak sever. Fazla su köklerini çürütür." },
+  { ad:"Orkide", renk:"#d96bb0", yaprak:5, isik:"golge", gun:7, bilgi:"Aydınlık ama doğrudan güneş almayan yeri sever." },
+  { ad:"Afrika menekşesi", renk:"#5a3fc0", yaprak:5, isik:"golge", gun:5, bilgi:"Yapraklarını ıslatmadan, dipten sulanmayı sever." },
+  { ad:"Barış çiçeği", renk:"#f4f7e8", yaprak:4, isik:"golge", gun:6, bilgi:"Susayınca yaprakları sarkar. Evcil hayvanlar için zararlı olabilir." }
+];
+
+// Taç yapraklarını daire etrafına döndürerek SVG çiçek çizer
+function cicekCiz(renk, adet) {
+  let yapraklar = "";
+  for (let i = 0; i < adet; i++) {
+    yapraklar += `<ellipse cx="100" cy="52" rx="18" ry="44" fill="${renk}" stroke="#2d1b45" stroke-width="1.5" transform="rotate(${i * 360 / adet} 100 100)"/>`;
+  }
+  return `<svg viewBox="0 0 200 200" aria-hidden="true">${yapraklar}<circle cx="100" cy="100" r="25" fill="#f2b21b"/></svg>`;
+}
+
+// Ana sayfa
+const bahce = document.getElementById("bahce");
+if (bahce) {
+  const yaprak = document.getElementById("yaprak");
+  const renk = document.getElementById("renk");
+  const guncelle = () => bahce.innerHTML = cicekCiz(renk.value, Number(yaprak.value));
+  yaprak.addEventListener("input", guncelle);
+  renk.addEventListener("input", guncelle);
+  guncelle();
+}
+
+// Çiçekler sayfası
+const liste = document.getElementById("liste");
+if (liste) {
+  const ara = document.getElementById("ara");
+  const dugmeler = document.querySelectorAll(".btn-filtre");
+  let filtre = "hepsi";
+  function listele() {
+    const kelime = ara.value.toLocaleLowerCase("tr");
+    const secilen = cicekler.filter(c =>
+      (filtre === "hepsi" || c.isik === filtre) && c.ad.toLocaleLowerCase("tr").includes(kelime));
+    liste.innerHTML = secilen.map(c => `
+      <div class="col-sm-6 col-lg-4"><article class="kart">
+        ${cicekCiz(c.renk, c.yaprak)}
+        <h3 class="mt-3">${c.ad}</h3><p>${c.bilgi}</p>
+      </article></div>`).join("");
+    document.getElementById("bos").classList.toggle("d-none", secilen.length > 0);
+  }
+  dugmeler.forEach(d => d.addEventListener("click", () => {
+    dugmeler.forEach(x => x.classList.remove("active"));
+    d.classList.add("active");
+    filtre = d.dataset.f;
+    listele();
+  }));
+  ara.addEventListener("input", listele);
+  listele();
+}
+
+// Bakım sayfası
+const secim = document.getElementById("secim");
+if (secim) {
+  cicekler.forEach((c, i) => secim.add(new Option(c.ad, i)));
+  document.getElementById("hesapla").addEventListener("click", () => {
+    const deger = document.getElementById("tarih").value;
+    const sonuc = document.getElementById("sonuc");
+    if (!deger) { sonuc.textContent = "Önce son suladığın günü seç."; return; }
+    const c = cicekler[secim.value];
+    const tarih = new Date(deger + "T12:00:00");
+    tarih.setDate(tarih.getDate() + c.gun);
+    sonuc.textContent = `${c.ad} için sıradaki sulama: ${tarih.toLocaleDateString("tr-TR", { day:"numeric", month:"long", weekday:"long" })}`;
+  });
+
+  const form = document.getElementById("form");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    form.classList.add("was-validated");
+    if (!form.checkValidity()) return;
+    // Sunucu olmadığı için mesaj gerçekten gönderilmez
+    document.getElementById("tesekkur").textContent = "Form doğru dolduruldu. Bu bir ödev sitesi olduğu için mesaj bir yere gönderilmedi.";
+    form.reset();
+    form.classList.remove("was-validated");
+  });
+}
+</script>
+</body>
+</html>
